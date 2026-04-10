@@ -32,10 +32,3 @@ print(f"Prompt tokens: {prompt_token_count}")
 print(f"Response tokens: {response_token_count}")
 
 print(response.text)
-
-def main():
-    print("Hello from agent!")
-
-
-if __name__ == "__main__":
-    main()
