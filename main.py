@@ -21,7 +21,12 @@ client = genai.Client(api_key=api_key)
 model = "gemini-2.5-flash"
 contents = args.user_prompt
 
-response = client.models.generate_content(model=model, contents=contents)
+messages = [genai.types.Content(role="user", parts=[genai.types.Part(text=args.user_prompt)])]
+
+response = client.models.generate_content(
+    model=model, contents=messages
+)
+
 if (response.usage_metadata != None):
     prompt_token_count = response.usage_metadata.prompt_token_count
     response_token_count = response.usage_metadata.candidates_token_count
