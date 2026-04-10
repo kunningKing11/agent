@@ -11,6 +11,7 @@ if (type(api_key) == None):
 import argparse
 parser = argparse.ArgumentParser(description="Chatbot")
 parser.add_argument("user_prompt", type=str, help="User prompt")
+parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
 args = parser.parse_args()
 # Now we can access `args.user_prompt`
 
@@ -33,7 +34,9 @@ if (response.usage_metadata != None):
 else:
     raise RuntimeError("Usage metadata not found (this likely indicates an issue with the API response)")
 
-print(f"Prompt tokens: {prompt_token_count}")
-print(f"Response tokens: {response_token_count}")
+if args.verbose:
+    print(f"User prompt: {args.user_prompt}")
+    print(f"Prompt tokens: {prompt_token_count}")
+    print(f"Response tokens: {response_token_count}")
 
 print(response.text)
