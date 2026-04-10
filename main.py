@@ -7,12 +7,19 @@ api_key = os.environ.get("GEMINI_API_KEY")
 if (type(api_key) == None):
     raise RuntimeError("API key not found")
 
+# Parse command-line arguments
+import argparse
+parser = argparse.ArgumentParser(description="Chatbot")
+parser.add_argument("user_prompt", type=str, help="User prompt")
+args = parser.parse_args()
+# Now we can access `args.user_prompt`
+
 from google import genai
 
 client = genai.Client(api_key=api_key)
 
 model = "gemini-2.5-flash"
-contents = "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
+contents = args.user_prompt
 
 response = client.models.generate_content(model=model, contents=contents)
 if (response.usage_metadata != None):
