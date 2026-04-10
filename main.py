@@ -1,0 +1,34 @@
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+api_key = os.environ.get("GEMINI_API_KEY")
+if (type(api_key) == None):
+    raise RuntimeError("API key not found")
+
+from google import genai
+
+client = genai.Client(api_key=api_key)
+
+model = "gemini-2.5-flash"
+contents = "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
+
+response = client.models.generate_content(model=model, contents=contents)
+if (response.usage_metadata != None):
+    prompt_token_count = response.usage_metadata.prompt_token_count
+    response_token_count = response.usage_metadata.candidates_token_count
+else:
+    raise RuntimeError("Usage metadata not found (this likely indicates an issue with the API response)")
+
+print(f"Prompt tokens: {prompt_token_count}")
+print(f"Response tokens: {response_token_count}")
+
+print(response.text)
+
+def main():
+    print("Hello from agent!")
+
+
+if __name__ == "__main__":
+    main()
