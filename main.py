@@ -25,10 +25,14 @@ contents = args.user_prompt
 
 messages = [genai.types.Content(role="user", parts=[genai.types.Part(text=args.user_prompt)])]
 
+from functions.call_function import available_functions
+
 response = client.models.generate_content(
     model=model,
     contents=messages,
-    config=genai.types.GenerateContentConfig(system_instruction=system_prompt)
+    config=genai.types.GenerateContentConfig(
+        tools=[available_functions], system_instruction=system_prompt
+    )
 )
 
 if (response.usage_metadata != None):
@@ -42,4 +46,8 @@ if args.verbose:
     print(f"Prompt tokens: {prompt_token_count}")
     print(f"Response tokens: {response_token_count}")
 
-print(response.text)
+if len(response.function_calls) != 0:
+    for function_call in response.function_calls:
+        print(f"Calling function: {function_call.name}({function_call.args})")
+else:
+    print(response.text)
