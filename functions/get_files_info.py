@@ -1,7 +1,7 @@
 import os
 
 
-def main(working_directory, directory="."):
+def get_files_info(working_directory, directory="."):
     try:
         working_dir_abs = os.path.abspath(working_directory)
         target_dir = os.path.normpath(os.path.join(working_dir_abs, directory))
@@ -24,15 +24,3 @@ def main(working_directory, directory="."):
         return files_info
     except Exception as e:
         return f"Error: {str(e)}"
-
-
-if __name__ == "__main__":
-    import sys
-
-    if len(sys.argv) != 3:
-        print("Usage: python get_files_info.py <working_directory> <directory>")
-        sys.exit(1)
-    working_directory = sys.argv[1]
-    directory = sys.argv[2]
-    result = main(working_directory, directory)
-    print(result)
