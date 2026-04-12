@@ -1,10 +1,11 @@
 import os
 
 from dotenv import load_dotenv
+from prompts import system_prompt
 
 load_dotenv()
 api_key = os.environ.get("GEMINI_API_KEY")
-if (type(api_key) == None):
+if not api_key:
     raise RuntimeError("API key not found")
 
 # Parse command-line arguments
@@ -25,7 +26,9 @@ contents = args.user_prompt
 messages = [genai.types.Content(role="user", parts=[genai.types.Part(text=args.user_prompt)])]
 
 response = client.models.generate_content(
-    model=model, contents=messages
+    model=model,
+    contents=messages,
+    config=genai.types.GenerateContentConfig(system_instruction=system_prompt)
 )
 
 if (response.usage_metadata != None):
