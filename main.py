@@ -22,7 +22,7 @@ from google import genai
 
 client = genai.Client(api_key=api_key)
 
-model = "gemini-2.5-flash"
+model = "gemma-4-31b-it"
 contents = args.user_prompt
 
 messages = [genai.types.Content(role="user", parts=[genai.types.Part(text=args.user_prompt)])]
