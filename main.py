@@ -2,6 +2,8 @@ import os
 
 from dotenv import load_dotenv
 from prompts import system_prompt
+from functions.call_function import call_function
+
 
 load_dotenv()
 api_key = os.environ.get("GEMINI_API_KEY")
@@ -47,7 +49,18 @@ if args.verbose:
     print(f"Response tokens: {response_token_count}")
 
 if len(response.function_calls) != 0:
+    function_results = []
     for function_call in response.function_calls:
         print(f"Calling function: {function_call.name}({function_call.args})")
+        function_call_result = call_function(function_call)
+        if not function_call_result.parts:
+            raise Exception(f"Error: function call {function_call.name} failed")
+        else:
+            if not function_call_result.parts[0].function_response.response:
+                raise Exception(f"Error: function call {function_call.name} failed")
+            else:
+                function_results.append(function_call_result.parts[0])
+                if args.verbose:
+                    print(f"-> {function_call_result.parts[0].function_response.response}")
 else:
     print(response.text)
